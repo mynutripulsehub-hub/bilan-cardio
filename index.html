@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Évaluation cardio • Bilan Nutritionnel & Cardiovasculaire</title>
+  
+  <!-- Intégration du CSS corrigé directement pour la démo -->
+  <style>
+    /* -------------------- Import de la police Inter (pour le titre) -------------------- */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap');
+
+    /* ==========================================================================
+      Thème ultra-léger, mobile-first, accessible, zéro dépendance.
+      ========================================================================== */
+
+    /* -------------------- Variables (neutre & chaleureux) -------------------- */
+    :root{
+      --bg:#fafafa;--card:#fff;--ink:#111;--muted:#6b7280;--border:#e5e7eb;
+      --focus:#005fcc;--accent:#1fb7a7;--accent-ink:#0b5b55;
+      --danger:#b91c1c;--ok:#166534;--radius:14px;--gap:12px;--shadow:0 2px 10px rgba(0,0,0,.06);
+      --n:7;--i:1;
+    }
+
+    /* ------------------------------ Reset doux -------------------------------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      /* Utilisation de la police Inter pour le corps pour la cohérence */
+      font-family: 'Inter', system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+      color:var(--ink);
+      /* CORRECTION : Gradient ajusté pour un fond clair */
+      background: radial-gradient(1200px 600px at 50% 10%, #eefdfd 0%, transparent 60%), var(--bg);
+      line-height:1.45;-webkit-text-size-adjust:100%;
+    }
+    img,svg{max-width:100%;display:block}
+    :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* ========================= HERO (page d’accueil) ========================= */
+    .hero{ padding:52px 16px 36px; }
+
+    /* Centrer tous les éléments en ligne dans le wrapper */
+    .hero-wrap{ 
+      max-width:860px; 
+      margin:0 auto; 
+      text-align:center; 
+    }
+
+    /* ❤️ Cœur emoji dégradé natif (léger et universel) */
+    .hero-emoji{
+      display:inline-block;
+      font-size:clamp(40px, 10vw, 80px);
+      line-height:1;
+      margin:0 auto 8px;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,.08));
+      color: #ff4d6a; 
+      animation: beat 1.5s infinite;
+    }
+
+    /* Titre principal : style compact et moderne */
+    h1{
+      /* Changement de police pour Inter et ajout d'un ombrage */
+      font-family: 'Inter', sans-serif;
+      font-size:clamp(28px, 5vw, 44px);
+      font-weight:800;
+      letter-spacing:-0.02em;
+      line-height:1.06;
+      margin:10px 0 4px;
+      font-variation-settings:"wght" 800;
+      text-align: center;
+      text-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    }
+
+    /* Couleur du mot accentué (unie et chaleureuse) */
+    h1 .accent{ color:var(--accent); }
+
+    /* Sous-titre / description */
+    .hero-subtitle{
+      color:#4b5563;
+      margin:0 0 6px;
+      font-size:clamp(16px, 3.2vw, 20px);
+      text-align: center;
+      /* Ajustement de la couleur pour correspondre à la capture d'écran */
+      color: var(--muted); 
+      font-size: 1.1rem;
+    }
+    .hero-desc{ color:#6b7280; margin:0 0 18px; }
+
+    /* Bénéfices - Conteneur principal */
+    .hero-benefits{
+      margin:24px auto 36px;
+      max-width:1000px; /* Augmenter la largeur pour les 3 cartes */
+      text-align:center;
+    }
+    .hero-intro{
+      font-weight:700;
+      font-size: 1.2rem;
+      margin-bottom:20px; /* Plus d'espace au-dessus des cartes */
+    }
+
+    /* NOUVEAU STYLE DES CARTES (similaire à la capture d'écran) */
+    .benefits-grid {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap; /* Pour la réactivité mobile */
+    }
+    
+    .benefit-card {
+        background-color: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px;
+        max-width: 300px;
+        width: 100%;
+        text-align: center;
+        box-shadow: var(--shadow);
+    }
+    
+    .card-icon {
+        font-size: 32px;
+        color: var(--accent);
+        margin: 0 auto 12px;
+        display: block;
+    }
+    
+    .card-title {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+        color: var(--ink);
+    }
+    
+    .card-description {
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    @media (max-width: 600px) {
+        .benefit-card {
+            max-width: 90%; 
+        }
+    }
+    
+
+    /* ------------------------------ Boutons ---------------------------------- */
+    .btn{
+      appearance:none;border:1px solid var(--border);background:#f1f5f9;color:var(--ink);
+      padding:12px 18px;border-radius:999px;font-weight:700;display:inline-block;text-decoration:none;
+      box-shadow:var(--shadow);transition:transform .04s ease,filter .15s ease,background .15s ease,border-color .15s ease;
+    }
+    .btn:hover{filter:brightness(.98)}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{background:linear-gradient(180deg,var(--accent) 0%, #0aa 100%);color:#fff;border-color:transparent}
+    .btn.back{background:#eef2f7}
+
+    /* ------------------------------ Formulaire -------------------------------- */
+    .form{
+      max-width:680px;margin:0 auto 48px;background:var(--card);border:1px solid var(--border);
+      border-radius:var(--radius);padding:clamp(14px,4vw,22px);box-shadow:var(--shadow)
+    }
+    label{display:block;margin:12px 0 6px;font-weight:600}
+    .req{color:var(--danger);font-weight:600}.muted{color:var(--muted)}
+    input[type="text"],input[type="email"],input[type="number"],input[type="date"],input[type="tel"],textarea,select{
+      width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;background:#fff;font:inherit;line-height:1.3;
+      transition:border-color .15s ease,box-shadow .15s ease
+    }
+    textarea{resize:vertical;min-height:120px}
+    input:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var(--focus);box-shadow:0 0 0 4px rgba(0,95,204,.12)}
+    input:required:invalid,textarea:required:invalid,select:required:invalid{border-color:var(--danger)}
+    input:required:valid,textarea:required:valid,select:required:valid{border-color:var(--ok)}
+
+    /* Groupes & choix */
+    .group{margin-top:12px;padding:10px 12px;border:1px dashed var(--border);border-radius:12px}
+    .group>legend{font-weight:600;margin-bottom:4px}
+    .choices{display:grid;gap:8px;margin-top:8px}
+    .choice{display:flex;align-items:center;gap:10px}
+    .choice input{width:20px;height:20px}
+
+    /* Progression */
+    .progress{margin-bottom:14px}
+    .progress .bar{
+      position:relative;height:10px;background:#eef2f7;border-radius:999px;overflow:hidden;border:1px solid var(--border)
+    }
+    .progress .bar .fill{
+      position:absolute;inset:0;transform-origin:left center;width:calc((var(--i)/var(--n))*100%);
+      background:linear-gradient(90deg,var(--accent) 0%, #15b8b8 100%);
+      box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);transition:width .25s ease
+    }
+    .progress .steps{
+      display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px;margin:8px 2px 0;padding:0;list-style:none;color:var(--muted);font-size:.9rem
+    }
+    .progress .steps li{text-align:center;white-space:nowrap}
+
+    /* Étapes (affichage CSS-only) */
+    .steps-content{display:grid}
+    .step{display:none;border:0;padding:0;margin:0}
+    .step legend{font-weight:600;margin-bottom:8px}
+    #s1:checked ~ .form{--i:1} #s2:checked ~ .form{--i:2} #s3:checked ~ .form{--i:3}
+    #s4:checked ~ .form{--i:4} #s5:checked ~ .form{--i:5} #s6:checked ~ .form{--i:6} #s7:checked ~ .form{--i:7}
+    #s1:checked ~ .form .step[data-step="1"],
+    #s2:checked ~ .form .step[data-step="2"],
+    #s3:checked ~ .form .step[data-step="3"],
+    #s4:checked ~ .form .step[data-step="4"],
+    #s5:checked ~ .form .step[data-step="5"],
+    #s6:checked ~ .form .step[data-step="6"],
+    #s7:checked ~ .form .step[data-step="7"]{display:block}
+
+    /* Navigation */
+    .nav{display:flex;gap:10px;margin-top:16px;justify-content:space-between}
+    .nav .next,.nav .primary{margin-left:auto}
+
+    /* Footer */
+    .footer{text-align:center;margin:18px 0;color:var(--muted)}
+
+    /* Desktop léger */
+    @media (min-width:740px){.form{padding:22px 24px}}
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+
+    <!-- ===================== HERO / PAGE D’ACCUEIL (RÉINTÉGRATION DES CARTES) ====================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-wrap">
+        <!-- ❤️ Emoji natif -->
+        <span class="hero-emoji" role="img" aria-label="Cœur">❤️</span>
+
+        <!-- Titre et sous-titre -->
+        <h1 id="hero-title"><span class="accent">Protégez votre cœur</span></h1>
+        
+        <!-- Sous-titre correspondant exactement à la capture d'écran -->
+        <p class="hero-subtitle">
+          Évaluez votre risque en 3 minutes et découvrez comment améliorer votre santé cardiaque.
+        </p>
+
+        <!-- Bloc des bénéfices avec cartes (Exactement comme la capture d'écran) -->
+        <div class="hero-benefits">
+          <p class="hero-intro">Obtenez immédiatement :</p>
+          
+          <div class="benefits-grid">
+            
+            <!-- Carte 1 : Score Cardiovasculaire -->
+            <div class="benefit-card">
+              <span class="card-icon" aria-hidden="true">👁️</span>
+              <p class="card-title">Score cardiovasculaire</p>
+              <p class="card-description">Découvrez où en est votre cœur en 3 minutes et votre niveau de risque.</p>
+            </div>
+            
+            <!-- Carte 2 : Plan d'action personnalisé -->
+            <div class="benefit-card">
+              <span class="card-icon" aria-hidden="true">📄</span>
+              <p class="card-title">Plan d'action personnalisé</p>
+              <p class="card-description">Obtenez des actions concrètes et adaptées à vous pour protéger et renforcer la santé de votre cœur.</p>
+            </div>
+            
+            <!-- Carte 3 : Consultation gratuite -->
+            <div class="benefit-card">
+              <span class="card-icon" aria-hidden="true">🧑‍🤝‍🧑</span>
+              <p class="card-title">Consultation gratuite</p>
+              <p class="card-description">Validez votre plan d’action et faites le point gratuitement avec notre médecin</p>
+            </div>
+            
+          </div>
+        </div>
+
+        <!-- Bouton principal -->
+        <a class="btn primary hero-cta" href="#formulaire" aria-label="Commencer mon évaluation">
+          Commencer mon évaluation
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== FORMULAIRE MULTI-ÉTAPES ===================== -->
+    <!-- Radios de contrôle d'étapes (CSS-only) -->
+    <input type="radio" name="step" id="s1" class="sr-only" checked />
+    <input type="radio" name="step" id="s2" class="sr-only" />
+    <input type="radio" name="step" id="s3" class="sr-only" />
+    <input type="radio" name="step" id="s4" class="sr-only" />
+    <input type="radio" name="step" id="s5" class="sr-only" />
+    <input type="radio" name="step" id="s6" class="sr-only" />
+    <input type="radio" name="step" id="s7" class="sr-only" />
+
+    <form id="formulaire" class="form" action="#" method="post" novalidate style="--n: 7;">
+      <!-- Progression -->
+      <div class="progress" aria-label="Progression">
+        <div class="bar" aria-hidden="true"><span class="fill"></span></div>
+        <ol class="steps" role="list">
+          <li>Infos</li>
+          <li>Antécédents</li>
+          <li>Activité</li>
+          <li>Sommeil</li>
+          <li>Aliments</li>
+          <li>Boissons/Tabac</li>
+          <li>Consentement</li>
+        </ol>
+      </div>
+
+      <div class="steps-content">
+        <!-- ÉTAPE 1 — Informations personnelles -->
+        <fieldset class="step" data-step="1" aria-label="Informations personnelles">
+          <legend>1) Informations personnelles</legend>
+
+          <label for="q-nom">Nom complet <span class="req">(obligatoire)</span></label>
+          <input id="q-nom" name="nom" type="text" placeholder="Ex. Jean Martin" required />
+
+          <label for="q-tel">Téléphone <span class="req">(obligatoire)</span></label>
+          <input id="q-tel" name="telephone" type="tel" inputmode="tel" placeholder="+237 ..." required />
+
+          <fieldset class="group">
+            <legend>Sexe</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="sexe" value="homme" /> Homme</label>
+              <label class="choice"><input type="radio" name="sexe" value="femme" /> Femme</label>
+            </div>
+          </fieldset>
+
+          <label for="q-age">Âge <span class="req">(obligatoire)</span></label>
+          <input id="q-age" name="age" type="number" min="0" inputmode="numeric" placeholder="Ex. 35" required />
+
+          <label for="q-poids">Poids (kg) <span class="req">(obligatoire)</span></label>
+          <input id="q-poids" name="poids_kg" type="number" step="0.1" min="0" inputmode="decimal" placeholder="Ex. 70.5" required />
+
+          <label for="q-taille">Taille (m) <span class="req">(obligatoire)</span></label>
+          <input id="q-taille" name="taille_m" type="number" step="0.01" min="0" inputmode="decimal" placeholder="Ex. 1.72" required />
+
+          <label for="q-tour">Tour de taille (cm) <span class="muted">(facultatif)</span></label>
+          <input id="q-tour" name="tour_taille_cm" type="number" step="0.1" min="0" inputmode="decimal" placeholder="Ex. 92" />
+
+          <div class="nav">
+            <label for="s2" class="btn next">Continuer</label>
+          </div>
+        </fieldset>
+
+        <!-- ÉTAPE 2 — Antécédents médicaux -->
+        <fieldset class="step" data-step="2" aria-label="Antécédents médicaux">
+          <legend>2) Antécédents médicaux</legend>
+
+          <fieldset class="group">
+            <legend>Hypertension (diagnostic ou traitement)</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="hta" value="oui" /> Oui</label>
+              <label class="choice"><input type="radio" name="hta" value="non" /> Non</label>
+              <label class="choice"><input type="radio" name="hta" value="ne_sais_pas" /> Je ne sais pas</label>
+            </div>
+          </fieldset>
+
+          <label for="q-ta">Pression artérielle (ex. 120/80)</label>
+          <input id="q-ta" name="pression_arterielle" type="text" inputmode="numeric" placeholder="120/80"
+                    pattern="\d{2,3}/\d{2,3}" aria-describedby="ta-hint" />
+          <small id="ta-hint" class="hint">Format : nombre/nombre (ex. 120/80).</small>
+
+          <fieldset class="group">
+            <legend>Diabète (diagnostic ou traitement)</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="diabete" value="oui" /> Oui</label>
+              <label class="choice"><input type="radio" name="diabete" value="non" /> Non</label>
+              <label class="choice"><input type="radio" name="diabete" value="ne_sais_pas" /> Je ne sais pas</label>
+            </div>
+          </fieldset>
+
+          <div class="nav">
+            <label for="s1" class="btn back">Retour</label>
+            <label for="s3" class="btn next">Continuer</label>
+          </div>
+        </fieldset>
+
+        <!-- ÉTAPE 3 — Activité physique -->
+        <fieldset class="step" data-step="3" aria-label="Activité physique">
+          <legend>3) Activité physique</legend>
+
+          <fieldset class="group">
+            <legend>Niveau d’activité habituel</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="activite" value="rare" /> Presque jamais (&lt;1 j/sem.)</label>
+              <label class="choice"><input type="radio" name="activite" value="un_peu" /> 1–2 j/sem., irrégulier</label>
+              <label class="choice"><input type="radio" name="activite" value="moderee_3_4" /> Modérée ~3–4 j/sem.</label>
+              <label class="choice"><input type="radio" name="activite" value="moderee_5plus" /> Modérée/Intense ≥5 j/sem.</label>
+              <label class="choice"><input type="radio" name="activite" value="intense_quotidien" /> Intense chaque jour</label>
+            </div>
+          </fieldset>
+
+          <div class="nav">
+            <label for="s2" class="btn back">Retour</label>
+            <label for="s4" class="btn next">Continuer</label>
+          </div>
+        </fieldset>
+
+        <!-- ÉTAPE 4 — Sommeil et bien-être -->
+        <fieldset class="step" data-step="4" aria-label="Sommeil et bien-être">
+          <legend>4) Sommeil et bien-être</legend>
+
+          <fieldset class="group">
+            <legend>Heures de sommeil par nuit</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="sommeil" value="7_9h" /> 7–9 h</label>
+              <label class="choice"><input type="radio" name="sommeil" value="6_7h" /> 6–7 h</label>
+              <label class="choice"><input type="radio" name="sommeil" value="5_6_ou_plus9" /> 5–6 h ou &gt; 9 h</label>
+              <label class="choice"><input type="radio" name="sommeil" value="irregulier_moins5" /> &lt; 5 h ou irrégulier</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Ressenti (tension/fatigue/inquiétude)</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="stress" value="rarement" /> Rarement</label>
+              <label class="choice"><input type="radio" name="stress" value="parfois" /> Parfois</label>
+              <label class="choice"><input type="radio" name="stress" value="souvent" /> Souvent</label>
+            </div>
+          </fieldset>
+
+          <div class="nav">
+            <label for="s3" class="btn back">Retour</label>
+            <label for="s5" class="btn next">Continuer</label>
+          </div>
+        </fieldset>
+
+        <!-- ÉTAPE 5 — Habitudes alimentaires -->
+        <fieldset class="step" data-step="5" aria-label="Habitudes alimentaires">
+          <legend>5) Habitudes alimentaires (7 derniers jours)</legend>
+
+          <p class="hint">Nombre de jours (0 à 7) où vous avez consommé&nbsp;:</p>
+
+          <label for="q-cer">Céréales/Tubercules</label>
+          <input id="q-cer" name="jours_cereales_tubercules" type="number" min="0" max="7" inputmode="numeric" placeholder="0–7" />
+
+          <label for="q-leg">Légumineuses/Noix</label>
+          <input id="q-leg" name="jours_legumineuses_noix" type="number" min="0" max="7" inputmode="numeric" placeholder="0–7" />
+
+          <label for="q-legumes">Légumes</label>
+          <input id="q-legumes" name="jours_legumes" type="number" min="0" max="7" inputmode="numeric" placeholder="0–7" />
+
+          <label for="q-fruits">Fruits</label>
+          <input id="q-fruits" name="jours_fruits" type="number" min="0" max="7" inputmode="numeric" placeholder="0–7" />
+
+          <label for="q-prot">Viandes/Poissons/Œufs</label>
+          <input id="q-prot" name="jours_viandes_poissons_oeufs" type="number" min="0" max="7" inputmode="numeric" placeholder="0–7" />
+
+          <label for="q-lait">Produits laitiers</label>
+          <input id="q-lait" name="jours_laitiers" type="number" min="0" max="7" inputmode="numeric" placeholder="0–7" />
+
+          <label for="q-sucre">Aliments très sucrés/gras</label>
+          <input id="q-sucre" name="jours_sucre_graisses" type="number" min="0" max="7" inputmode="numeric" placeholder="0–7" />
+
+          <label for="q-frit">Fritures / très gras</label>
+          <input id="q-frit" name="jours_fritures" type="number" min="0" max="7" inputmode="numeric" placeholder="0–7" />
+
+          <label for="q-sel">Très salé / bouillons / conserves</label>
+          <input id="q-sel" name="jours_tres_sales" type="number" min="0" max="7" inputmode="numeric" placeholder="0–7" />
+
+          <div class="nav">
+            <label for="s4" class="btn back">Retour</label>
+            <label for="s6" class="btn next">Continuer</label>
+          </div>
+        </fieldset>
+
+        <!-- ÉTAPE 6 — Boissons & tabac -->
+        <fieldset class="step" data-step="6" aria-label="Boissons et tabac">
+          <legend>6) Boissons et tabac</legend>
+
+          <fieldset class="group">
+            <legend>Consommation de tabac</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="tabac_actuel" value="oui" /> Oui</label>
+              <label class="choice"><input type="radio" name="tabac_actuel" value="non" /> Non</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Boissons (eau vs. sucrées)</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="eau_plutot" value="oui" /> Surtout de l’eau</label>
+              <label class="choice"><input type="radio" name="eau_plutot" value="parfois" /> Parfois</label>
+              <label class="choice"><input type="radio" name="eau_plutot" value="non" /> Plutôt sucrées</label>
+            </div>
+          </fieldset>
+
+          <div class="nav">
+            <label for="s5" class="btn back">Retour</label>
+            <label for="s7" class="btn next">Continuer</label>
+          </div>
+        </fieldset>
+
+        <!-- ÉTAPE 7 — Consentement -->
+        <fieldset class="step" data-step="7" aria-label="Consentement">
+          <legend>7) Consentement</legend>
+
+          <label class="consent choice">
+            <input type="checkbox" name="consentement" required />
+            J’accepte que mes données soient utilisées pour établir mon bilan personnalisé et, si je le souhaite, pour recevoir des conseils par SMS.
+            <span class="req">(obligatoire)</span>
+          </label>
+
+          <fieldset class="group">
+            <legend>Autoriser l’envoi de mon plan par SMS</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="autorisation_sms" value="oui" /> Oui</label>
+              <label class="choice"><input type="radio" name="autorisation_sms" value="non" /> Non</label>
+            </div>
+          </fieldset>
+
+          <div class="nav">
+            <label for="s6" class="btn back">Retour</label>
+            <button type="submit" class="btn primary">Envoyer</button>
+          </div>
+        </fieldset>
+      </div>
+    </form>
+
+    <footer class="footer" aria-hidden="true">
+      <small>HTML/CSS pur — rapide, accessible, hors ligne.</small>
+    </footer>
+  </main>
+</body>
+</html>
